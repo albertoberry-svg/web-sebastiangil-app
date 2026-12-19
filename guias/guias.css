@@ -1,0 +1,163 @@
+/* Guías de Biniorella · mismo sistema visual que la landing (biniorella.html):
+   crema, tinta, piedra y oro; Cormorant Garamond para títulos y Jost para el texto. */
+:root{
+  --bg:#FAFAF8; --ink:#18160F; --ink-2:#3A352A; --stone:#8B7355; --stone-lt:#C4AF93;
+  --gold:#A8864A; --gold-lt:#D4B896; --cream:#F5F0E8; --line:rgba(139,115,85,.22);
+  --measure:68ch;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;font-size:1.06rem;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:.2em}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Cabecera */
+.g-top{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.g-top__in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+.g-logo{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);margin-right:auto}
+.g-logo span{color:var(--gold)}
+.g-top nav{display:flex;gap:22px;font-size:.78rem;letter-spacing:.08em}
+.g-top nav a{text-decoration:none;color:var(--ink-2)}
+.g-top nav a[aria-current]{color:var(--gold)}
+.g-lang{display:flex;gap:2px;font-size:.7rem;letter-spacing:.1em}
+.g-lang a{padding:4px 6px;text-decoration:none;color:var(--ink-2)}
+.g-lang a[aria-current]{color:var(--gold);font-weight:500}
+.g-cta{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border:1px solid var(--stone);text-decoration:none;white-space:nowrap}
+.g-cta:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* Portada de cada guía: foto real a sangre con el título encima */
+.g-hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b261c}
+.g-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,8,4,.15),rgba(10,8,4,.1) 35%,rgba(10,8,4,.72))}
+.g-hero__in{position:relative;z-index:1;max-width:1180px;width:100%;margin:0 auto;padding:0 24px 56px}
+.g-kicker{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:14px}
+.g-hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.02;max-width:18ch;text-wrap:balance}
+.g-hero p{margin-top:18px;max-width:52ch;color:rgba(255,255,255,.86);font-size:1.08rem}
+.g-photo-note{position:absolute;z-index:1;right:14px;bottom:12px;font-size:.66rem;letter-spacing:.04em;color:rgba(255,255,255,.75)}
+
+/* Cuerpo: texto a la izquierda, índice fijo a la derecha */
+.g-wrap{max-width:1180px;margin:0 auto;padding:56px 24px 40px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:64px}
+.g-meta{font-size:.82rem;color:var(--stone);margin-bottom:34px;display:flex;flex-wrap:wrap;gap:6px 20px}
+.g-body{max-width:var(--measure);min-width:0;overflow-wrap:break-word}
+.g-body h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;margin:56px 0 14px;scroll-margin-top:90px}
+.g-body h2:first-of-type{margin-top:0}
+.g-body h3{font-family:'Jost',sans-serif;font-weight:500;font-size:1.02rem;margin:30px 0 8px}
+.g-body p,.g-body ul,.g-body ol{margin-bottom:16px}
+.g-body ul,.g-body ol{padding-left:1.3em}
+.g-body li{margin-bottom:8px}
+.g-body li::marker{color:var(--gold)}
+.g-body strong{font-weight:500}
+.g-lead{font-size:1.2rem;line-height:1.6;color:var(--ink-2);margin-bottom:28px}
+.g-sum{background:var(--cream);border-left:3px solid var(--gold);padding:22px 26px;margin:0 0 40px}
+.g-sum h2{font-family:'Jost',sans-serif!important;font-size:.95rem!important;font-weight:500!important;margin:0 0 10px!important}
+.g-sum ul{margin:0}
+.g-note{font-size:.92rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+
+/* Tablas de cifras */
+.g-table{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:.95rem}
+.g-table caption{text-align:left;font-size:.84rem;color:var(--stone);padding-bottom:8px}
+.g-table th,.g-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.g-table th{font-weight:500;background:var(--cream)}
+.g-table td.n,.g-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-scroll{overflow-x:auto}
+
+/* Fotos dentro del texto */
+.g-fig{margin:26px 0 30px}
+.g-fig figcaption{font-size:.82rem;color:var(--stone);margin-top:8px}
+.g-fig2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Índice lateral */
+.g-toc{position:sticky;top:96px;align-self:start;font-size:.86rem}
+.g-toc p{font-weight:500;margin-bottom:10px}
+.g-toc ol{list-style:none;border-left:1px solid var(--line)}
+.g-toc li a{display:block;padding:5px 0 5px 14px;text-decoration:none;color:var(--ink-2)}
+.g-toc li a:hover{color:var(--gold)}
+.g-toc .g-cta{display:inline-block;margin-top:26px}
+
+/* Fuentes */
+.g-src{margin-top:60px;padding-top:24px;border-top:1px solid var(--ink)}
+.g-src h2{margin-top:0!important}
+.g-src ol{font-size:.88rem;color:var(--ink-2)}
+.g-src li{margin-bottom:6px;word-break:break-word}
+.g-legal{font-size:.84rem;color:var(--stone);margin-top:20px}
+
+/* Bloque final hacia las fincas */
+.g-fincas{background:var(--ink);color:#fff;margin-top:20px}
+.g-fincas__in{max-width:1180px;margin:0 auto;padding:64px 24px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.g-fincas h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,4vw,3rem);line-height:1.05}
+.g-fincas p{color:rgba(255,255,255,.75);margin-top:14px}
+.g-fincas__links{display:flex;flex-wrap:wrap;gap:12px}
+.g-btn{display:inline-block;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:14px 26px;background:var(--gold);color:#fff;text-decoration:none}
+.g-btn:hover{background:#fff;color:var(--ink)}
+.g-btn--line{background:none;border:1px solid rgba(255,255,255,.45)}
+
+/* Más guías */
+.g-more{max-width:1180px;margin:0 auto;padding:56px 24px}
+.g-more h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.9rem;margin-bottom:20px}
+.g-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.g-list li{background:var(--bg)}
+.g-list a{display:block;height:100%;padding:22px 22px 26px;text-decoration:none}
+.g-list a:hover{background:var(--cream);color:var(--ink)}
+.g-list b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.35rem;line-height:1.2;margin-bottom:8px}
+.g-list span{font-size:.9rem;color:var(--ink-2)}
+.g-faqlink{display:grid;gap:6px;margin-top:28px;padding:30px 0 6px;border-top:1px solid var(--ink);text-decoration:none;color:var(--ink)}
+.g-faqlink span:first-child{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.g-faqlink b{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1}
+.g-faqlink span:last-child{font-size:.95rem;color:var(--ink-2)}
+.g-faqlink:hover b{color:var(--gold)}
+
+/* Preguntas */
+.g-faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.g-faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.g-faq summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+.g-faq details[open] summary::after{content:"–"}
+.g-faq details>div{padding-top:10px}
+
+/* Pie */
+.g-foot{border-top:1px solid var(--line);font-size:.82rem;color:var(--stone)}
+.g-foot__in{max-width:1180px;margin:0 auto;padding:26px 24px;display:flex;flex-wrap:wrap;gap:10px 28px}
+.g-foot a{text-decoration:none}
+
+@media (max-width:980px){
+  .g-wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .g-toc{display:none}
+  .g-list{grid-template-columns:1fr 1fr}
+  .g-fincas__in{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:1rem}
+  .g-top nav{display:none}
+  .g-top__in{gap:10px;padding:12px 16px}
+  .g-cta{padding:8px 12px}
+  .g-logo{font-size:.86rem;letter-spacing:.05em;line-height:1.25}
+  .g-hero{min-height:56vh}
+  .g-hero__in{padding-bottom:40px}
+  .g-list{grid-template-columns:1fr}
+  .g-fig2{grid-template-columns:1fr}
+  .g-wrap{padding-top:40px}
+}
+@media print{.g-top,.g-toc,.g-fincas,.g-more{display:none}.g-hero{min-height:0;color:var(--ink)}.g-hero img,.g-hero::after{display:none}}
+
+/* Calculadora de impuestos */
+.g-calc{background:var(--cream);border-left:3px solid var(--gold);padding:24px 26px 18px;margin:6px 0 18px}
+.g-calc__in{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;margin-bottom:14px}
+.g-calc label{display:grid;gap:6px;font-size:.88rem;font-weight:400;color:var(--ink-2)}
+.g-calc small{font-size:.8rem;color:var(--stone)}
+.g-calc__f{display:flex;align-items:center;background:#fff;border:1px solid var(--stone-lt)}
+.g-calc__f:focus-within{border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,134,74,.25)}
+.g-calc__f input{flex:1;min-width:0;border:0;background:none;padding:11px 12px;font:inherit;font-size:1.15rem;font-variant-numeric:tabular-nums;color:var(--ink);outline:none}
+.g-calc__f i{font-style:normal;padding:0 12px;color:var(--stone)}
+.g-calc__f input::placeholder{font-size:.86rem;color:var(--stone-lt)}
+.g-calc .g-calc__chk{display:flex;align-items:center;gap:9px;margin-bottom:6px;cursor:pointer}
+.g-calc__chk input{width:17px;height:17px;accent-color:var(--gold)}
+.g-calc__out{background:#fff;margin:12px 0 10px}
+.g-calc__out td{font-size:.9rem}
+.g-calc__out td span{font-size:.82rem;color:var(--stone)}
+.g-calc__out td.n b{display:block;font-weight:500;font-size:1.08rem}
+.g-calc__out td.n span{display:block;white-space:nowrap}
+.g-calc__soc td{background:rgba(168,134,74,.08)}
+.g-calc__msg{font-size:.9rem;color:var(--ink-2);min-height:1.5em}
+@media (max-width:620px){.g-calc{padding:18px 16px 14px}.g-calc__in{grid-template-columns:1fr}.g-calc__out th,.g-calc__out td{padding:8px 7px}}
