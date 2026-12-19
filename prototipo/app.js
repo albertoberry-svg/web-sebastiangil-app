@@ -43,10 +43,10 @@ const IA = {
 const AGENTES = {"69551f277c22bbfc6e5b183e": {"n": "Sergio", "t": "+34 606 36 27 20", "e": "info@studenthouses.es", "f": "https://base44.app/api/apps/691b5ea6d5aceb17e6810187/files/public/691b5ea6d5aceb17e6810187/6ac6632d1_73aef161-b547-4691-b6ef-ba1c22bc549b.jpg", "v": "https://base44.app/api/apps/691b5ea6d5aceb17e6810187/files/public/691b5ea6d5aceb17e6810187/b5cdf146f_Animacion_de_Persona_Cruzando_Brazos.mp4", "pos": "50% 50%"}, "6955193fa5a6a6042c7418af": {"n": "Ana Anabitarte", "t": "+34629196865", "e": "anaanabitarte@gmail.com", "f": "https://base44.app/api/apps/691b5ea6d5aceb17e6810187/files/public/691b5ea6d5aceb17e6810187/07341197b_c65a5fb22_WhatsAppImage2025-12-01at191326.jpeg", "v": "https://base44.app/api/apps/691b5ea6d5aceb17e6810187/files/public/691b5ea6d5aceb17e6810187/8181a3aca_Animacion_de_senora_cruzando_brazos.mp4", "pos": "50% 50%"}, "69551897431b575fb258d8b8": {"n": "Alberto Sebastian Gil", "t": "+34629234269", "e": "alberto@sebastiangil.com", "f": "https://base44.app/api/apps/691b5ea6d5aceb17e6810187/files/public/691b5ea6d5aceb17e6810187/c5d761d8d_Gemini_Generated_Image_b4ghiib4ghiib4gh.png", "v": "https://base44.app/api/apps/691b5ea6d5aceb17e6810187/files/public/691b5ea6d5aceb17e6810187/f0ad27a2e_Video_Generado_Angulo_y_Luz.mp4", "pos": "88% 13%"}};
 const AGENTE_DE = {"691cd603f2fbb26da7bd1006": "69551f277c22bbfc6e5b183e", "691c8705b74c6a3403732fc6": "69551897431b575fb258d8b8", "691c7faca7cc73217d11afcb": "6955193fa5a6a6042c7418af", "691c88d5cfe6592ab983f223": "69551897431b575fb258d8b8", "691c862de460fe61c0b8278e": "69551897431b575fb258d8b8", "694594659303223574822665": "69551897431b575fb258d8b8", "691cd45029f4c147515d5cd5": "69551f277c22bbfc6e5b183e", "691c7b21069c49e6519e1657": "69551897431b575fb258d8b8", "691c9faa7b505574ec226642": "69551897431b575fb258d8b8", "691cb724880d3d1f4a75732f": "69551897431b575fb258d8b8", "691c198c64160abf5b033f25": "6955193fa5a6a6042c7418af", "69483746c66d27994c83848d": "69551897431b575fb258d8b8", "6948382230c0fd7139e8235e": "69551897431b575fb258d8b8", "6948386b9583dcb877407ce1": "69551897431b575fb258d8b8"};
 const agenteDe = p => AGENTES[AGENTE_DE[p.id]] || AGENTES['69551897431b575fb258d8b8'];
-/* Visores 3D publicados (en Base44: los mismos /biniorella-3d.html, /biniorella-plantas-b.html y /biniorella-plantas-c.html ya publicados) */
+/* Visores 3D publicados (copias locales en visor/, sin el contador de visitas) */
 const V3D = {
-  '691c9faa7b505574ec226642': { k: 'b', p: 'B', plantas: 'https://sebastiangil.app/biniorella-plantas-b.html' },
-  '691cb724880d3d1f4a75732f': { k: 'c', p: 'C', plantas: 'https://sebastiangil.app/biniorella-plantas-c.html' },
+  '691c9faa7b505574ec226642': { k: 'b', p: 'B', plantas: 'visor/biniorella-plantas-b.html' },
+  '691cb724880d3d1f4a75732f': { k: 'c', p: 'C', plantas: 'visor/biniorella-plantas-c.html' },
 };
 const R3D = 'https://cdn.jsdelivr.net/gh/albertoberry-svg/landpage-3drenders@3c64b8843f8257cdb6d12f0c7b9ba5692b56a583/landing-v2/landing';
 const isIA = p => !!IA[p.id];
@@ -337,7 +337,7 @@ function hookGlow() {
 /* ---------- INICIO: las fincas Biniorella mandan ---------- */
 const FB = '691c9faa7b505574ec226642', FCid = '691cb724880d3d1f4a75732f';
 /* Guías de Biniorella: en la web real están en la raíz (/guias.html); en el prototipo local, en ../guias/ */
-const GUIAS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '../guias/' : (/github\.io$/.test(location.hostname) ? 'https://sebastiangil.app/' : '/');
+const GUIAS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '../guias/' : '/';
 /* Cada guía existe en español, inglés (-en) y alemán (-de): el enlace sigue el idioma elegido en la cabecera (FR va a la inglesa) */
 const ANCLAS = { compra: { '': '#como-vendemos-biniorella-comprando-la-sociedad', '-en': '#how-we-sell-biniorella-by-selling-the-company', '-de': '#so-verkaufen-wir-biniorella-uber-den-verkauf-der' } };
 const guiaURL = (slug, anc) => {
@@ -369,8 +369,7 @@ function home() {
       </div>
       <div class="hero__photo"><img src="${cover(fC, true)}" alt="Finca C de Biniorella a la hora azul, con la piscina y los porches iluminados" fetchpriority="high"></div>
       <div class="hero__cap">
-        <div><h2>Finca C, Biniorella</h2><p>Camp de Mar, Mallorca. ${specs(fC)}. ${statusTag(fC)}</p></div>
-        <div class="btns"><a class="btn btn--light" href="#/propiedad/${fC.id}">Ver la finca</a><a class="btn btn--wa" href="${WA}?text=${encodeURIComponent('Hola, me interesa la Finca C de Biniorella.')}"><i data-lucide="message-circle"></i>WhatsApp</a></div>
+        <div><h2><a class="hero__cap-link" href="#/propiedad/${fC.id}">Finca C, Biniorella</a></h2><p>Camp de Mar, Mallorca. ${specs(fC)}. ${statusTag(fC)}</p></div>
         ${iaTag('ia-tag--inline')}
       </div>
     </div>
@@ -842,8 +841,8 @@ function detail(id) {
         <button class="v3d" data-v3d="${p.id}" aria-label="Abrir el visor 3D de ${esc(p.title)}"><img src="${R3D}/${v3.k}-3d.webp" alt="" loading="lazy"><span class="v3d__in"><i data-lucide="box"></i><strong>Abrir el visor 3D</strong><small>Plantas amuebladas a escala, exterior y jardines. Pulsa los iconos de cámara para ver cada estancia y compararla con la foto real.</small></span></button>` : ''}
         ${(p.documents || []).length ? `<h2 class="sub-h">Documentos</h2><div id="docs"></div>` : ''}
         ${p.plano_situacion_url || v3 ? `<h2 class="sub-h">Plano de situación</h2><div class="plano">
-          ${v3 ? `<div class="v3dp"><iframe src="https://sebastiangil.app/biniorella-3d.html?p=${v3.p}&embed=1" title="La parcela de la ${esc(p.title.split(',')[0])} en 3D" loading="lazy"></iframe></div>
-          <p class="plano__note">Las parcelas en 3D sobre el relieve real. Pulsa en el modelo o <a href="https://sebastiangil.app/biniorella-3d.html?p=${v3.p}" target="_blank" rel="noopener">ábrelo en una pestaña nueva</a> para girarlo y medir.</p>` : ''}
+          ${v3 ? `<div class="v3dp"><iframe src="visor/biniorella-3d.html?p=${v3.p}&embed=1" title="La parcela de la ${esc(p.title.split(',')[0])} en 3D" loading="lazy"></iframe></div>
+          <p class="plano__note">Las parcelas en 3D sobre el relieve real. Pulsa en el modelo o <a href="visor/biniorella-3d.html?p=${v3.p}" target="_blank" rel="noopener">ábrelo en una pestaña nueva</a> para girarlo y medir.</p>` : ''}
           ${p.plano_situacion_url ? `<img src="${esc(p.plano_situacion_url)}" alt="Plano de situación" loading="lazy">` : ''}</div>` : ''}
         <h2 class="sub-h">Ubicación</h2><div class="map map--s" id="dmap"></div>
         ${p.tiene_advertencia && p.texto_advertencia ? `<p class="warn">${esc(p.texto_advertencia)}</p>` : ''}
