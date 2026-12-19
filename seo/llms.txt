@@ -1,0 +1,35 @@
+# sebastiangil.com · Real Estate
+
+> Promotora inmobiliaria familiar desde 1998, con casas propias en Madrid, Mallorca y Segovia. Compramos el suelo, diseñamos, construimos y después vendemos o alquilamos directamente, sin agencias. Hoy vendemos dos fincas en Camp de Mar (Andratx, Mallorca): Biniorella I y Biniorella II.
+
+## Fincas en venta en Mallorca
+- [Finca Biniorella (landing, español)](https://sebastiangil.app/biniorella.html): las dos fincas de Camp de Mar, con fotos, visita virtual en 3D y formulario.
+- [Biniorella estate (English)](https://sebastiangil.app/biniorella-en.html)
+- [Anwesen Biniorella (Deutsch)](https://sebastiangil.app/biniorella-de.html)
+- [Ficha de Biniorella I (Finca B)](https://sebastiangil.app/PropertyDetail?id=691c9faa7b505574ec226642)
+- [Ficha de Biniorella II (Finca C)](https://sebastiangil.app/PropertyDetail?id=691cb724880d3d1f4a75732f)
+- [Parcelas en 3D](https://sebastiangil.app/biniorella-3d.html): las dos parcelas sobre el relieve real.
+
+## Guías para comprar en Mallorca
+- [Índice de guías](https://sebastiangil.app/guias.html) · [English](https://sebastiangil.app/guias-en.html) · [Deutsch](https://sebastiangil.app/guias-de.html)
+- [Comprar una finca en Mallorca](https://sebastiangil.app/guia-comprar-finca-mallorca.html): el proceso, los impuestos y por qué vendemos Biniorella comprando la sociedad propietaria.
+- [Calculadora de impuestos de compra](https://sebastiangil.app/calculadora-impuestos-compra-mallorca.html): ITP de Baleares, IVA y AJD de obra nueva y compra de la sociedad.
+- [Comprar casa en el suroeste de Mallorca](https://sebastiangil.app/comprar-casa-suroeste-mallorca.html): Andratx, Camp de Mar, Port d'Andratx, Calvià y precios por zona.
+- [Colegios internacionales cerca de Camp de Mar](https://sebastiangil.app/colegios-internacionales-mallorca.html): distancias por carretera y cuotas publicadas.
+- [Vivir en Camp de Mar](https://sebastiangil.app/guia-vivir-camp-de-mar.html)
+- [Nota de mercado de Mallorca](https://sebastiangil.app/mercado-mallorca.html): precios y compraventas, actualizada cada mes con fuentes oficiales.
+- [Preguntas frecuentes de las fincas Biniorella](https://sebastiangil.app/biniorella-preguntas.html)
+
+## La web
+- [Inicio](https://sebastiangil.app/Home): las fincas en venta y lo que ya hemos construido.
+- [En venta](https://sebastiangil.app/Venta)
+- [En alquiler](https://sebastiangil.app/Alquiler): casas y pisos en Madrid y Segovia. Si no hay ninguna libre, se puede pedir aviso.
+- [Nosotros](https://sebastiangil.app/Mision): quiénes somos y cómo trabajamos.
+- [Herramientas](https://sebastiangil.app/Herramientas): calculadoras.
+- [Inquilinos](https://sebastiangil.app/Rentila): todo lo del alquiler va por Rentila.
+- [Contacto](https://sebastiangil.app/Contacto): de lunes a viernes, de 9:00 a 14:00. Teléfono y WhatsApp +34 629 234 269.
+
+## Notas
+- El estado de cada casa (disponible, reservada, alquilada o vendida) se ve en su ficha; las alquiladas y vendidas no se pueden visitar.
+- Algunas imágenes están retocadas con IA y llevan la etiqueta «Imagen retocada con IA».
+- Los documentos de las fincas solo se descargan con cuenta registrada.
