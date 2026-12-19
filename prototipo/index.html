@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sebastiangil.com · Promotora familiar en Madrid, Mallorca y Segovia</title>
+<meta name="description" content="Promotora familiar desde 1998. Fincas en venta en Mallorca y casas en alquiler en Madrid y Segovia.">
+<meta name="theme-color" content="#04253F">
+<link rel="icon" type="image/png" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691b5ea6d5aceb17e6810187/16653aeb8_ICONOFLATREDONDOTRANS.png">
+<link rel="apple-touch-icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691b5ea6d5aceb17e6810187/16653aeb8_ICONOFLATREDONDOTRANS.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dia.css">
+<script>/* Colores de día o de noche. Por defecto, según la hora del navegador del visitante: de día entre la salida y la puesta
+   del sol (horas de Madrid, mes a mes); de noche el resto. Si el visitante lo cambia con el interruptor, se respeta durante su visita.
+   ?tema=dia o ?tema=noche lo fuerza (para probar). */
+(function () {
+  var SOL = [[8.6, 18.1], [8.3, 18.7], [7.9, 19.4], [7.9, 20.8], [7.2, 21.3], [6.8, 21.8], [7.0, 21.8], [7.5, 21.3], [8.0, 20.5], [8.3, 19.6], [8.0, 18.0], [8.5, 17.9]];
+  var d = new Date(), h = d.getHours() + d.getMinutes() / 60, s = SOL[d.getMonth()], t = h >= s[0] && h < s[1] ? 'dia' : 'noche';
+  try { t = new URLSearchParams(location.search).get('tema') || sessionStorage.getItem('sg-tema') || t; } catch (e) {}
+  if (t === 'dia') document.documentElement.classList.add('tema-dia');
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top" id="top">
+  <div class="top__in">
+    <a class="brand" href="#/" aria-label="sebastiangil.com, inicio">
+      <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/691b5ea6d5aceb17e6810187/16653aeb8_ICONOFLATREDONDOTRANS.png" alt="" width="32" height="32">
+      <span>sebastiangil.com</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#/venta" data-nav="venta">En venta</a>
+      <a href="#/alquiler" data-nav="alquiler">En alquiler</a>
+      <a href="#/herramientas" data-nav="herramientas">Herramientas</a>
+      <a href="#/nosotros" data-nav="nosotros">Nosotros</a>
+      <a href="#/contacto" data-nav="contacto">Contacto</a>
+    </nav>
+    <div class="top__end">
+      <a class="link-quiet" href="#/inquilinos" data-nav="inquilinos">Soy inquilino</a>
+      <button class="tema-sw" type="button" role="switch" aria-checked="false" aria-label="Colores de día" title="Colores de día o de noche"><span class="tema-sw__k" aria-hidden="true"></span><i data-lucide="sun" aria-hidden="true"></i><i data-lucide="moon" aria-hidden="true"></i></button>
+      <label class="lang"><span class="sr">Idioma</span>
+        <select aria-label="Idioma"><option>ES</option><option>EN</option><option>DE</option><option>FR</option></select>
+      </label>
+      <button class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="#/venta">En venta</a><a href="#/alquiler">En alquiler</a><a href="#/herramientas">Herramientas</a>
+    <a href="#/nosotros">Nosotros</a><a href="#/contacto">Contacto</a><a href="#/inquilinos">Soy inquilino</a>
+    <div class="drawer__tema"><span>Colores de día o de noche</span><button class="tema-sw" type="button" role="switch" aria-checked="false" aria-label="Colores de día" title="Colores de día o de noche"><span class="tema-sw__k" aria-hidden="true"></span><i data-lucide="sun" aria-hidden="true"></i><i data-lucide="moon" aria-hidden="true"></i></button></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot" id="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <div>
+        <h2 class="foot__h">Hablemos</h2>
+        <p><a href="tel:+34629234269">+34 629 234 269</a><br><a href="mailto:alberto@sebastiangil.com">alberto@sebastiangil.com</a></p>
+        <p class="muted">Calle Benito Muñoz 13, 28055 Madrid<br>Lunes a viernes, de 9:00 a 14:00</p>
+      </div>
+      <div>
+        <h2 class="foot__h">Casas</h2>
+        <p><a href="#/venta">En venta</a><br><a href="#/alquiler">En alquiler</a><br><a href="https://sebastiangil.app/biniorella.html">Finca Biniorella</a><br><a href="/guias.html" data-guia="guias">Guías para comprar en Mallorca</a></p>
+      </div>
+      <div>
+        <h2 class="foot__h">El grupo</h2>
+        <p><a href="#/nosotros">Quiénes somos</a><br><a href="https://www.sebastiangilarquitectos.com">Sebastián Gil Arquitectos</a><br><a href="#/inquilinos">Inquilinos (Rentila)</a></p>
+      </div>
+      <div class="foot__mkt">
+        <h2 class="foot__h">Mercado <span class="foot__when" id="tickerWhen"></span></h2>
+        <ul class="ticker" id="ticker"></ul>
+        <p><a class="foot__dash" href="https://dashboard.sebastiangil.app/"><i data-lucide="activity"></i>Dashboard inmobiliario en vivo</a></p>
+      </div>
+    </div>
+  </div>
+  <p class="foot__mark" aria-hidden="true">sebastiangil.com</p>
+  <div class="wrap foot__legal">
+    <span>© 2026 Sebastián &amp; Gil Trading S.L.</span>
+    <span class="foot__social">
+      <a href="https://linkedin.com/in/alberto-sebastian-gil-6b0053295" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+      <a href="https://www.youtube.com/@gruposebastiangil" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+      <a href="https://www.instagram.com/extralumin/" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+      <a href="https://x.com/Albertos95" aria-label="X"><i data-lucide="twitter"></i></a>
+    </span>
+    <span><a href="#/legal">Aviso legal</a> <a href="#/privacidad">Privacidad</a> <a href="#/cookies">Cookies</a></span>
+  </div>
+</footer>
+
+<div class="dock">
+  <button class="dock__ask" id="askBtn" aria-expanded="false" aria-controls="assistant"><span class="orb" aria-hidden="true"></span>Pregunta</button>
+  <a class="dock__wa" href="https://wa.me/34629234269" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.08-.3-.15-1.13-.42-2.15-1.33-.8-.71-1.34-1.59-1.5-1.89-.15-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.68-1.62-.93-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.38-.27.3-1.03 1.01-1.03 2.46s1.06 2.85 1.2 3.05c.15.2 2.06 3.33 5.02 4.54.7.3 1.25.48 1.68.62.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 22.5h-.01a10.4 10.4 0 0 1-5.3-1.45l-.38-.23-3.94 1.03 1.05-3.85-.25-.4a10.36 10.36 0 0 1-1.59-5.53c0-5.74 4.67-10.41 10.42-10.41 2.78 0 5.4 1.09 7.36 3.05a10.34 10.34 0 0 1 3.05 7.37c0 5.74-4.68 10.42-10.41 10.42zM20.5 3.5A11.72 11.72 0 0 0 12.05.03C5.58.03.32 5.29.32 11.76c0 2.07.54 4.08 1.56 5.86L.05 24l6.53-1.71a11.7 11.7 0 0 0 5.47 1.39h.01c6.46 0 11.72-5.26 11.72-11.72 0-3.13-1.22-6.08-3.28-8.46z"></path></svg></a>
+</div>
+<section class="assistant" id="assistant" hidden aria-label="Asistente" data-lenis-prevent>
+  <header class="assistant__head">
+    <span class="orb orb--lg" aria-hidden="true"></span>
+    <div><strong>Asistente</strong><span class="muted">Responde con nuestras casas y con las Fuentes IA del panel</span></div>
+    <button class="icon-btn" id="askClose" aria-label="Cerrar asistente"><i data-lucide="x"></i></button>
+  </header>
+  <div class="assistant__log" id="askLog" aria-live="polite">
+    <p class="bubble bubble--bot">Hola. Pregúntame por las casas (cuáles están en venta, si queda alguna en alquiler, cuáles tienen piscina…) o por alquileres y contratos: respondo con los documentos que Alberto ha subido, como el curso de arrendamientos.</p>
+    <div class="assistant__chips">
+      <button data-q="¿Qué casas tienen piscina?">¿Qué casas tienen piscina?</button>
+      <button data-q="¿Hay algo en alquiler?">¿Hay algo en alquiler?</button>
+      <button data-q="¿Cuál es el horario?">¿Cuál es el horario?</button>
+    </div>
+  </div>
+  <form class="assistant__form" id="askForm">
+    <label class="sr" for="askInput">Tu pregunta</label>
+    <input id="askInput" autocomplete="off" placeholder="Escribe tu pregunta">
+    <button class="icon-btn icon-btn--solid" aria-label="Enviar pregunta"><i data-lucide="arrow-up"></i></button>
+  </form>
+</section>
+
+<div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+
+<dialog class="off" id="offDialog" aria-label="Casa no disponible" data-lenis-prevent>
+  <button class="icon-btn off__close" aria-label="Cerrar"><i data-lucide="x"></i></button>
+  <div class="off__body"></div>
+</dialog>
+
+<dialog class="bini" id="bini" aria-labelledby="biniH">
+  <div class="bini__box">
+    <button class="icon-btn bini__x" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    <a class="bini__ph" href="https://sebastiangil.app/biniorella.html" target="_blank" rel="noopener">
+      <img src="https://cdn.jsdelivr.net/gh/albertoberry-svg/landpage-3drenders@3c64b8843f8257cdb6d12f0c7b9ba5692b56a583/landing-v2/landing/c-hero.webp" alt="Finca Biniorella, Camp de Mar" width="1600" height="1000">
+      <span class="bini__tag">Exclusiva</span><span class="bini__cap">Imagen conceptual</span>
+    </a>
+    <div class="bini__tx">
+      <p class="bini__k">Camp de Mar · Mallorca</p>
+      <h2 class="bini__h" id="biniH">Finca Biniorella</h2>
+      <p class="bini__d">Más de 200.000 m² frente a la Serra de Tramuntana, a pocos minutos del mar.</p>
+      <div class="btns"><a class="btn btn--grad" href="https://sebastiangil.app/biniorella.html" target="_blank" rel="noopener">Descubrir la finca</a></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="off cookiecfg" id="cookieCfg" aria-labelledby="ckH" data-lenis-prevent>
+  <button class="icon-btn off__close" aria-label="Cerrar"><i data-lucide="x"></i></button>
+  <div class="off__in">
+    <h2 id="ckH">Configurar cookies</h2>
+    <p>Elige qué cookies aceptas. Las técnicas son necesarias para que la web funcione y no se pueden desactivar.</p>
+    <ul class="ckcats">
+      <li><div><strong>Técnicas</strong><span>Sesión, idioma, tu decisión sobre las cookies.</span></div><span class="ckon">Siempre activas</span></li>
+      <li><div><strong>Preferencias</strong><span>Recordar ajustes como los sonidos o avisos vistos.</span></div><label class="sw"><input type="checkbox" data-ck="preferencias"><span></span><b class="sr">Preferencias</b></label></li>
+      <li><div><strong>Analítica</strong><span>Microsoft Clarity y estadísticas internas de uso.</span></div><label class="sw"><input type="checkbox" data-ck="analitica"><span></span><b class="sr">Analítica</b></label></li>
+      <li><div><strong>Publicitaria</strong><span>Google Ads y vídeos de YouTube.</span></div><label class="sw"><input type="checkbox" data-ck="publicitaria"><span></span><b class="sr">Publicitaria</b></label></li>
+    </ul>
+    <div class="ckbtns"><button class="btn btn--glass" data-ckall="0">Rechazar todas</button><button class="btn btn--glass" data-cksave>Guardar mi elección</button><button class="btn btn--glass" data-ckall="1">Aceptar todas</button></div>
+    <p class="muted" style="font-size:.85rem;margin:0">Prototipo: guarda la elección en este navegador y no instala nada.</p>
+  </div>
+</dialog>
+
+<dialog class="cine" id="cinema" aria-label="Vídeo" data-lenis-prevent>
+  <div class="cine__box">
+    <header class="cine__head"><span class="cine__t"></span><button class="icon-btn cine__close" aria-label="Cerrar el vídeo"><i data-lucide="x"></i></button></header>
+    <div class="cine__stage">
+      <button class="icon-btn cine__prev" aria-label="Vídeo anterior"><i data-lucide="chevron-left"></i></button>
+      <div class="cine__frame"></div>
+      <button class="icon-btn cine__next" aria-label="Vídeo siguiente"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <div class="cine__thumbs"></div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Fotos" data-lenis-prevent>
+  <button class="icon-btn lb-close" aria-label="Cerrar fotos"><i data-lucide="x"></i></button>
+  <button class="icon-btn lb-prev" aria-label="Foto anterior"><i data-lucide="chevron-left"></i></button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="icon-btn lb-next" aria-label="Foto siguiente"><i data-lucide="chevron-right"></i></button>
+</dialog>
+
+<div class="proto-note" role="note">Prototipo local v2. Los formularios no envían nada.</div>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="legal.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

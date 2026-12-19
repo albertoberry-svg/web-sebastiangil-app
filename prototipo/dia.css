@@ -1,0 +1,152 @@
+/* sebastiangil.com · prototipo v2 · versión DÍA (19-12-2026), para comparar con la de noche.
+   Base clara y cálida con los colores de la landing de Biniorella (cal, piedra y dorado) para leer;
+   los momentos de cine siguen de noche: portada, foto de cada ficha, vuelo del estudio, de la mañana a la noche,
+   banner de propietarios, mapa, ventanas y pie. Se activa con la clase .tema-dia en <html> (botón Día/Noche o ?tema=dia). */
+
+html.tema-dia {
+  --noche: #F6F1E8;      /* cal: fondo */
+  --noche-2: #FFFDF9;    /* papel: tarjetas */
+  --noche-3: #E4D8C5;    /* arena */
+  --linea: rgba(70, 52, 28, .13);
+  --linea-2: rgba(70, 52, 28, .24);
+  --luz: #1D1A15;        /* tinta */
+  --niebla: #6A5B48;     /* piedra oscura (6:1 sobre la cal) */
+  --cielo: #9A7738;      /* dorado para iconos y detalles */
+  --ambar: #C7892F;
+  --grad: linear-gradient(90deg, #04253F, #0A4876);  /* botón principal: azul de la marca */
+  --glass: rgba(70, 52, 28, .045);
+  --glass-h: rgba(70, 52, 28, .09);
+  --panel: #FFFDF9;
+  --panel-2: rgba(246, 241, 232, .86);
+  --txt2: #463C30;
+  --hi: #1D1A15;
+  --up: #1F6FA8;
+  --down: #A23BA8;
+  color-scheme: light;
+}
+/* islas de noche */
+html.tema-dia :is(.hero, .dhero, .pintro:not(.pintro--plain), .day, .studio, .owner, .foot, .v3d, .fcard, .pl, .map, .dock, .assistant, .proto-note, dialog, .top.on-dark:not(.is-scrolled)),
+html:not(.tema-dia) {
+  --glass: rgba(255, 255, 255, .06);
+  --glass-h: rgba(255, 255, 255, .12);
+  --panel: rgba(6, 54, 88, .7);
+  --panel-2: rgba(4, 37, 63, .72);
+  --txt2: #C9D6E6;
+  --hi: #fff;
+  --up: #9FD3FF;
+  --down: #F3A9F8;
+}
+html.tema-dia :is(.hero, .dhero, .pintro:not(.pintro--plain), .day, .studio, .owner, .foot, .v3d, .fcard, .pl, .map, .dock, .assistant, .proto-note, dialog, .top.on-dark:not(.is-scrolled)) {
+  --noche: #04253F; --noche-2: #063658; --noche-3: #0A4876;
+  --linea: rgba(150, 205, 245, .16); --linea-2: rgba(150, 205, 245, .3);
+  --luz: #F2F6FB; --niebla: #A3BED6; --cielo: #3B82F6; --ambar: #FFC27A;
+  --grad: linear-gradient(90deg, #3B82F6, #8B5CF6);
+  color-scheme: dark;
+  color: var(--luz);
+}
+
+/* el pie, en azul de marca: cierra la página como la portada */
+html.tema-dia .foot { background: #04253F; border-top: 0; }
+
+/* lo que en la versión de noche iba con colores fijos */
+html.tema-dia .btn--glass, html.tema-dia .chip, html.tema-dia .seg, html.tema-dia .field { background: var(--glass); }
+html.tema-dia .btn--glass:hover, html.tema-dia .chip:hover, html.tema-dia .view-toggle button[aria-pressed="true"], html.tema-dia .row:hover { background: var(--glass-h); }
+html.tema-dia .chip[aria-pressed="true"] { background: var(--luz); }
+html.tema-dia .btn--grad { box-shadow: 0 10px 28px -14px rgba(4, 37, 63, .55); }
+html.tema-dia :is(.hero, .dhero, .day, .studio, .owner, .foot, dialog) .btn--grad { box-shadow: 0 10px 30px -12px rgba(139, 92, 246, .7); }
+html.tema-dia .top.is-scrolled { background: var(--panel-2); }
+html.tema-dia .drawer { background: rgba(246, 241, 232, .97); }
+html.tema-dia .top.on-dark:not(.is-scrolled) .drawer { background: rgba(4, 37, 63, .96); }
+html.tema-dia .icon-btn { background: var(--panel-2); }
+html.tema-dia .row__city, html.tema-dia .row__n, html.tema-dia .row--off .row__t,
+html.tema-dia .prose, html.tema-dia .pintro--plain p, html.tema-dia .lg-sec p, html.tema-dia .lg-items li, html.tema-dia .lg-tr:not(.lg-th) span { color: var(--txt2); }
+html.tema-dia .lg-items li strong, html.tema-dia .lg-toc a[aria-current], html.tema-dia .lg-tr span:first-child, html.tema-dia .group__list li:hover strong, html.tema-dia .group__list li.on strong { color: var(--hi); }
+html.tema-dia .mkt__d.up, html.tema-dia .ticker .up { color: var(--up); }
+html.tema-dia .mkt__d.down, html.tema-dia .ticker .down { color: var(--down); }
+html.tema-dia .aside { background: var(--panel); backdrop-filter: none; box-shadow: 0 30px 60px -40px rgba(70, 52, 28, .45); }
+html.tema-dia .docs-gate, html.tema-dia .lg-items--card, html.tema-dia .lg-end { background: var(--panel); }
+html.tema-dia .docs-gate--ok .docs-gate__h [data-lucide] { color: #2F8A57; }
+html.tema-dia .lg-tabs { background: var(--panel); }
+html.tema-dia .lg-th { background: #EFE7DA; }
+html.tema-dia .lg-fix { background: rgba(199, 137, 47, .1); border-color: rgba(199, 137, 47, .5); color: #7A4E12 !important; }
+html.tema-dia .lg-type--tecnica { color: #2F8A57 !important; }
+html.tema-dia .lg-type--preferencias { color: #1F6FA8 !important; }
+html.tema-dia .lg-type--analitica { color: #7A4FC9 !important; }
+html.tema-dia .lg-type--publicitaria, html.tema-dia .lg-type--terceros { color: #9A6416 !important; }
+html.tema-dia .warn { background: rgba(199, 137, 47, .1); }
+html.tema-dia .understood { background: linear-gradient(90deg, rgba(4, 37, 63, .06), rgba(168, 134, 74, .1)); }
+html.tema-dia .dossier { background: linear-gradient(135deg, #FFFDF9, #EFE6D6); border-color: var(--linea); }
+html.tema-dia .notify, html.tema-dia .facts div, html.tema-dia .figs div, html.tema-dia .mkt li, html.tema-dia .tools li, html.tema-dia .steps li { background: var(--noche-2); }
+html.tema-dia .mkt li:hover, html.tema-dia .tools li:hover { background: #FBF6EE; }
+html.tema-dia .status--disponible::before { box-shadow: 0 0 0 3px rgba(199, 137, 47, .2), 0 0 10px rgba(199, 137, 47, .7); }
+html.tema-dia .tshot span { color: #F2F6FB; }
+
+/* foto de la ficha y de las páginas: el degradado ya no se funde con el fondo, oscurece la foto */
+html.tema-dia .dhero::after { background: linear-gradient(to top, rgba(14, 11, 7, .82) 0%, rgba(14, 11, 7, .3) 42%, rgba(14, 11, 7, .06) 70%, rgba(14, 11, 7, .5)); }
+html.tema-dia .pintro__bg::after { background: linear-gradient(to right, rgba(14, 11, 7, .65), rgba(14, 11, 7, 0) 65%), linear-gradient(to top, rgba(14, 11, 7, .8) 0%, rgba(14, 11, 7, .35) 35%, rgba(14, 11, 7, .5)); }
+html.tema-dia .fcard::before { background: linear-gradient(to top, rgba(14, 11, 7, .85) 0%, rgba(14, 11, 7, .15) 45%, transparent 70%); }
+html.tema-dia .pl::before { background: linear-gradient(to top, rgba(14, 11, 7, .85), rgba(14, 11, 7, .04) 55%), linear-gradient(to right, rgba(14, 11, 7, .45), transparent 50%); }
+
+/* grupo: foco dorado y actividades con tonos legibles sobre la cal */
+html.tema-dia .group__list { background: radial-gradient(260px circle at var(--mx) var(--my), rgba(168, 134, 74, .75), transparent 70%), var(--linea); }
+html.tema-dia .group__list li { background: var(--noche-2); }
+html.tema-dia .group__list li::before { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(168, 134, 74, .12), transparent 60%); background-attachment: fixed; }
+html.tema-dia .group__list li.on { background: #F1E8DA; }
+html.tema-dia .group__logo { box-shadow: 0 0 0 1px var(--linea); }
+html.tema-dia .group__list li:hover .group__logo, html.tema-dia .group__list li.on .group__logo { box-shadow: 0 10px 26px -8px rgba(168, 134, 74, .7), 0 0 0 3px rgba(168, 134, 74, .3); }
+html.tema-dia .group__act--cielo { color: #2B6CB0; } html.tema-dia .group__act--malva { color: #7A4FC9; } html.tema-dia .group__act--cobre { color: #B4602F; }
+html.tema-dia .group__act--oro { color: #946E1E; } html.tema-dia .group__act--verde { color: #2F8A57; }
+
+/* agente: aro en azul de marca y dorado */
+html.tema-dia .agentc__ring { background: conic-gradient(from var(--ang, 0deg), #04253F, #A8864A, #D4B896, #0A4876, #04253F); }
+html.tema-dia .agentc__ring:hover, html.tema-dia .agentc__ring.is-big { box-shadow: 0 18px 50px -14px rgba(168, 134, 74, .7); }
+html.tema-dia .agentc__ring video { border-color: var(--noche-2); }
+
+/* los números del manifiesto y los pasos, en azul de marca */
+html.tema-dia .steps li::before, html.tema-dia .lg-n { background: linear-gradient(90deg, #04253F, #A8864A); -webkit-background-clip: text; background-clip: text; }
+html.tema-dia ::selection { background: #04253F; color: #fff; }
+html.tema-dia :focus-visible { outline-color: #04253F; }
+
+/* interruptor Día / Noche de la cabecera: solo iconos, la bola se desliza al sol o a la luna */
+.tema-sw { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: space-between; width: 62px; height: 32px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--linea-2); background: var(--glass, rgba(255, 255, 255, .06)); color: var(--niebla); cursor: pointer; }
+.tema-sw [data-lucide] { position: relative; z-index: 1; width: 15px; height: 15px; transition: color .35s; }
+.tema-sw__k { position: absolute; top: 3px; left: 33px; width: 24px; height: 24px; border-radius: 50%; background: var(--luz); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); transition: left .4s cubic-bezier(.2, .8, .2, 1), background .35s; }
+.tema-sw .lucide-moon { color: var(--noche); }
+html.tema-dia .tema-sw__k { left: 3px; }
+html.tema-dia .tema-sw .lucide-sun { color: var(--noche); }
+html.tema-dia .top:not(.on-dark) .tema-sw .lucide-sun, html.tema-dia .top.is-scrolled .tema-sw .lucide-sun { color: #FFFDF9; }
+html.tema-dia .tema-sw .lucide-moon { color: var(--niebla); }
+html.tema-dia .top:not(.on-dark) .tema-sw__k, html.tema-dia .top.is-scrolled .tema-sw__k { background: #04253F; }
+.tema-sw:hover { border-color: var(--niebla); }
+/* al cambiar, los colores se funden en vez de saltar */
+html.tema-cambio, html.tema-cambio *, html.tema-cambio *::before, html.tema-cambio *::after { transition: background-color .4s ease, color .4s ease, border-color .4s ease !important; }
+html.tema-cambio .tema-sw__k { transition: left .4s cubic-bezier(.2, .8, .2, 1), background-color .35s !important; }
+@media (prefers-reduced-motion: reduce) { .tema-sw__k { transition: none; } }
+
+/* datos de la ficha: tarjeta blanca sin rejilla (con 5 datos en 2 columnas, la rejilla dejaba un hueco gris) */
+html.tema-dia .facts { background: var(--noche-2); border: 1px solid var(--linea); gap: 0; }
+
+/* cabecera en el móvil: logo con su .com, interruptor, idioma y menú en una línea */
+@media (max-width: 560px) {
+  .top__in { gap: .5rem; }
+  .top__end { gap: .4rem; }
+  .brand { flex: none; }
+  .tema-sw { width: 52px; height: 30px; padding: 0 6px; }
+  .tema-sw [data-lucide] { width: 13px; height: 13px; }
+  .tema-sw__k { width: 22px; height: 22px; left: 26px; }
+  html.tema-dia .tema-sw__k { left: 3px; }
+  .lang select { padding: .3rem .35rem; }
+  .menu-btn { padding: .2rem; }
+  .top__end > .tema-sw { display: none; } /* en el móvil el interruptor va dentro del menú (19-12, Alberto) */
+}
+/* interruptor dentro del menú: solo en el móvil */
+.drawer__tema { display: none; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0 .2rem; font-size: 1rem; color: var(--niebla); }
+@media (max-width: 560px) { .drawer__tema { display: flex; } }
+html.tema-dia .drawer .tema-sw__k { background: #04253F; }
+html.tema-dia .drawer .tema-sw .lucide-sun { color: #FFFDF9; }
+html.tema-dia .top.on-dark:not(.is-scrolled) .drawer .tema-sw__k { background: var(--luz); }
+html.tema-dia .top.on-dark:not(.is-scrolled) .drawer .tema-sw .lucide-sun { color: var(--noche); }
+
+/* aviso de alquileres completos en la versión Día: rojo más oscuro para que se lea sobre la cal */
+html.tema-dia .aviso { --rojo: #C9343A; border-color: rgba(201, 52, 58, .3); border-left-color: var(--rojo); background: linear-gradient(90deg, rgba(201, 52, 58, .09), rgba(201, 52, 58, 0) 60%), var(--noche-2); box-shadow: 0 24px 50px -36px rgba(201, 52, 58, .45); }
+html.tema-dia .aviso__ic { background: rgba(201, 52, 58, .1); box-shadow: inset 0 0 0 1px rgba(201, 52, 58, .3); }
