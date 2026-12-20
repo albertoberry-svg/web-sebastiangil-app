@@ -1,0 +1,35 @@
+/* ASISTENTE · indicador de espera (va DESPUÉS de asistente-glass.css).
+   Mientras el asistente prepara la respuesta, la burbuja de espera («…») muestra un círculo de rayitas que gira,
+   al estilo del cargador clásico. Solo CSS: no cambia el HTML ni el funcionamiento.
+   La burbuja de espera es la última del registro y es un <p>; las respuestas reales son <div> y el saludo no es la última. */
+
+@property --es-giro { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+html #assistant .assistant__log > p.bubble--bot:last-child {
+  display: flex; align-items: center; justify-content: center;
+  width: 3.4rem; min-height: 2.9rem; padding: .7rem 0;
+  font-size: 0; line-height: 0; color: transparent; text-shadow: none;
+  animation: asBurbuja .5s cubic-bezier(.34, 1.56, .64, 1) both, esLatido 1.6s .5s ease-in-out infinite;
+}
+/* 12 rayitas que se apagan en cola; el giro «a saltos» da el efecto del cargador clásico */
+html #assistant .assistant__log > p.bubble--bot:last-child::before {
+  content: ""; display: block; flex: none;
+  width: 1.45rem; height: 1.45rem; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(255,255,255,.12), #fff);
+  -webkit-mask: radial-gradient(circle, transparent 36%, #000 38%), repeating-conic-gradient(#000 0 11deg, transparent 11deg 30deg);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle, transparent 36%, #000 38%), repeating-conic-gradient(#000 0 11deg, transparent 11deg 30deg);
+  mask-composite: intersect;
+  animation: esGira 1s steps(12, end) infinite;
+}
+html.tema-dia #assistant .assistant__log > p.bubble--bot:last-child::before {
+  background: conic-gradient(from 0deg, rgba(20,17,12,.1), #14110C);
+}
+@keyframes esGira { to { transform: rotate(360deg); } }
+@keyframes esLatido { 0%, 100% { box-shadow: inset 0 1.5px 1px rgba(255,255,255,.4), 0 8px 18px -12px rgba(0,0,0,.5); } 50% { box-shadow: inset 0 1.5px 1px rgba(255,255,255,.6), 0 8px 22px -8px rgba(120,150,255,.55); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html #assistant .assistant__log > p.bubble--bot:last-child::before { animation: esAtenua 1.4s ease-in-out infinite; }
+  html #assistant .assistant__log > p.bubble--bot:last-child { animation: none; }
+  @keyframes esAtenua { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+}
