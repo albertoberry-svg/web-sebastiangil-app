@@ -673,8 +673,14 @@ function dayFx() {
     sec.style.setProperty('--z', 1.06 - p * .06);
   };
   if (reduced) { set(0); return; }
-  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: st => set(st.progress) });
-  set(0);
+  /* El progreso se calcula con la posición REAL de la sección en cada scroll (la sección es «sticky»), no con las
+     posiciones que ScrollTrigger guarda al crearse: si la página cambia de alto después (imágenes que cargan,
+     la galería horizontal que fija la pantalla...), esas posiciones quedan viejas y el bloque se quedaba fijo en la noche. */
+  let tick = 0;
+  const upd = () => { tick = 0; const span = sec.offsetHeight - innerHeight; if (span > 0) set(Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span))); };
+  const ask = () => { if (!tick) tick = requestAnimationFrame(upd); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  upd();
 }
 
 /* ---------- EL ESTUDIO: vuelo de dron ligado al scroll (vídeos de sebastiangilarquitectos.com, casa 4) ---------- */
