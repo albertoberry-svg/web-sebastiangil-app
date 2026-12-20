@@ -996,6 +996,10 @@ lb.querySelector('.lb-next').onclick = () => { lbState.i = (lbState.i + 1) % lbS
 lb.querySelector('.lb-close').onclick = () => lb.close();
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lb.querySelector('.lb-prev').click(); if (e.key === 'ArrowRight') lb.querySelector('.lb-next').click(); });
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+/* Deslizar con el dedo para pasar de foto */
+let lbX = null;
+lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 45) lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev').click(); }, { passive: true });
 
 /* ---------- HERRAMIENTAS ---------- */
 function tools() {

@@ -470,6 +470,15 @@ textarea.field { min-height: 7rem; resize: vertical; }
 .lightbox figure img { max-height: 84vh; max-width: 100%; border-radius: var(--r-s); }
 .lightbox figcaption { color: var(--niebla); font-size: .9rem; }
 .lb-close { position: absolute; top: 1rem; right: 1rem; }
+/* Móvil (Alberto, 20-12-2026): la foto ocupa todo el ancho y las flechas van debajo */
+@media (max-width: 720px) {
+  .lightbox[open] { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-template-areas: "foto foto" "prev next"; align-content: center; gap: 1.2rem .8rem; padding: 4.2rem 0 calc(1.4rem + env(safe-area-inset-bottom)); }
+  .lightbox figure { grid-area: foto; width: 100%; align-self: center; }
+  .lightbox figure img { width: 100%; max-height: 72vh; object-fit: contain; border-radius: 0; }
+  .lightbox figcaption { padding: 0 1.2rem; text-align: center; }
+  .lb-prev { grid-area: prev; justify-self: end; }
+  .lb-next { grid-area: next; justify-self: start; }
+}
 
 .proto-note { position: fixed; z-index: 44; left: var(--pad); bottom: 1.2rem; font-size: .78rem; color: var(--niebla); background: rgba(4, 37, 63, .8); border: 1px solid var(--linea); padding: .4rem .8rem; border-radius: 999px; backdrop-filter: blur(8px); }
 
@@ -554,7 +563,7 @@ textarea.field { min-height: 7rem; resize: vertical; }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
 .grid--4 .gcard__h { font-size: 1rem; }
 /* aviso de no disponible */
-.off { border: 0; padding: 0; width: min(560px, calc(100vw - 2rem)); border-radius: var(--r-l); background: var(--noche-2); color: var(--luz); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8); overflow: hidden; }
+.off { border: 0; padding: 0; width: min(560px, calc(100vw - 2rem)); border-radius: var(--r-l); background: var(--noche-2); color: var(--luz); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8); overflow: hidden auto; max-height: calc(100dvh - 2rem); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .off::backdrop { background: rgba(2, 20, 36, .72); backdrop-filter: blur(6px); }
 .off__img { width: 100%; height: 190px; object-fit: cover; filter: saturate(.8); }
 .off__in { padding: 1.6rem 1.8rem 1.8rem; display: grid; gap: .9rem; }
