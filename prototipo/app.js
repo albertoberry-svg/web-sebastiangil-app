@@ -48,9 +48,35 @@ const V3D = {
   '691c9faa7b505574ec226642': { k: 'b', p: 'B', plantas: 'visor/biniorella-plantas-b.html' },
   '691cb724880d3d1f4a75732f': { k: 'c', p: 'C', plantas: 'visor/biniorella-plantas-c.html' },
 };
+/* Decoración virtual con IA (Gemini) de cada foto de las fichas de las dos Biniorellas.
+   img/deco/b01.jpg es la versión decorada de images[0] de la finca B, y así sucesivamente. */
+const DECO = { '691c9faa7b505574ec226642': ['b', 28], '691cb724880d3d1f4a75732f': ['c', 31] };
+const decoOf = (p, j) => { const d = DECO[p.id]; return d && j >= 0 && j < Math.min(d[1], (p.images || []).length) ? `img/deco/${d[0]}${String(j + 1).padStart(2, '0')}.jpg` : ''; };
 const R3D = 'https://cdn.jsdelivr.net/gh/albertoberry-svg/landpage-3drenders@3c64b8843f8257cdb6d12f0c7b9ba5692b56a583/landing-v2/landing';
 const isIA = p => !!IA[p.id];
 const iaTag = (cls = '') => `<span class="ia-tag ${cls}"><i data-lucide="sparkles"></i>Imagen retocada con IA</span>`;
+
+/* Comparador antes/después: línea vertical que se arrastra. Izquierda, foto real; derecha, decoración con IA */
+const cmpHTML = (a, b, alt = '') => `<div class="cmp">
+  <img class="cmp__a" src="${esc(a)}" alt="${esc(alt)}: foto real" draggable="false">
+  <img class="cmp__b" src="${esc(b)}" alt="${esc(alt)}: decoración virtual hecha con IA" draggable="false">
+  <span class="cmp__t cmp__t--a">Foto real</span><span class="cmp__t cmp__t--b"><i data-lucide="sparkles"></i>Decoración virtual con IA</span>
+  <span class="cmp__h" role="slider" tabindex="0" aria-label="Línea para comparar la foto real con la decoración virtual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="cmp__k"><i data-lucide="chevrons-left-right"></i></span></span>
+</div>`;
+function cmpBind(root) {
+  root.querySelectorAll('.cmp:not([data-on])').forEach(c => {
+    c.dataset.on = '1';
+    const h = c.querySelector('.cmp__h');
+    const set = v => { v = Math.max(0, Math.min(100, v)); c.style.setProperty('--x', v + '%'); h.setAttribute('aria-valuenow', Math.round(v)); };
+    const at = e => { const r = c.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+    c.addEventListener('pointerdown', e => { if (e.button) return; c.classList.remove('is-hint'); c.classList.add('is-drag'); c.setPointerCapture(e.pointerId); at(e); });
+    c.addEventListener('pointermove', e => { if (c.hasPointerCapture(e.pointerId)) at(e); });
+    const up = () => c.classList.remove('is-drag');
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+    h.addEventListener('keydown', e => { const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key]; if (d === undefined) return; e.preventDefault(); e.stopPropagation(); c.classList.remove('is-hint'); set(+h.getAttribute('aria-valuenow') + d); });
+  });
+}
+const cmpHint = c => { c.classList.remove('is-hint'); void c.offsetWidth; c.classList.add('is-hint'); };
 
 /* ---------- utilidades ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -823,6 +849,11 @@ function detail(id) {
   <div class="strip" aria-label="Fotos" data-lenis-prevent-horizontal>
     ${imgs.map((u, i) => `<button data-lb="${i}" aria-label="Ver foto ${i + 1} de ${imgs.length}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}
   </div>
+  ${decoOf(p, 0) ? `<section class="deco wrap" aria-labelledby="decoH">
+    <div class="deco__head"><h2 class="sub-h" id="decoH">Así podría quedar decorada</h2><p class="muted">Mueve la línea a izquierda o derecha para comparar cada foto real con una decoración virtual hecha con IA. Es una propuesta orientativa.</p></div>
+    <div class="deco__stage">${cmpHTML(p.images[0], decoOf(p, 0), p.title)}</div>
+    <div class="deco__nav"><button class="icon-btn" data-dk="-1" aria-label="Foto anterior"><i data-lucide="chevron-left"></i></button><span class="deco__n" aria-live="polite">Foto 1 de ${Math.min(DECO[p.id][1], p.images.length)}</span><button class="icon-btn" data-dk="1" aria-label="Foto siguiente"><i data-lucide="chevron-right"></i></button><button class="chip" data-dlb><i data-lucide="maximize-2"></i>Ver a pantalla completa</button></div>
+  </section>` : ''}
   <div class="wrap">
     <div class="detail">
       <article>
@@ -878,7 +909,18 @@ function detail(id) {
     desc.innerHTML = paras(b.dataset.lang === 'en' ? p.description_en : p.description);
   }));
   main.querySelectorAll('[data-yt]').forEach((b, i) => b.addEventListener('click', () => cinema(yt, i, p.title)));
-  main.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => lightbox(imgs, +b.dataset.lb, p.title, isIA(p))));
+  const off = isIA(p) ? 1 : 0, decoLb = i => decoOf(p, i - off);
+  main.querySelectorAll('[data-lb]').forEach(b => b.addEventListener('click', () => lightbox(imgs, +b.dataset.lb, p.title, isIA(p), decoLb)));
+  const dsec = main.querySelector('.deco');
+  if (dsec) {
+    const tot = Math.min(DECO[p.id][1], p.images.length), c = dsec.querySelector('.cmp'), [ia, ib] = c.querySelectorAll('img');
+    let dj = 0;
+    cmpBind(dsec);
+    const go = k => { dj = (dj + k + tot) % tot; ia.src = p.images[dj]; ib.src = decoOf(p, dj); dsec.querySelector('.deco__n').textContent = `Foto ${dj + 1} de ${tot}`; };
+    dsec.querySelectorAll('[data-dk]').forEach(b => b.addEventListener('click', () => go(+b.dataset.dk)));
+    dsec.querySelector('[data-dlb]').addEventListener('click', () => lightbox(imgs, dj + off, p.title, isIA(p), decoLb));
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { cmpHint(c); io.disconnect(); } }, { threshold: .6 }); io.observe(c); }
+  }
   makeMap(document.getElementById('dmap'), [p], { orbit: true });
   if ((p.documents || []).length) docsBlock(document.getElementById('docs'), p);
   const agv = main.querySelector('.agentc video'), ring = main.querySelector('.agentc__ring');
@@ -988,9 +1030,15 @@ cine.addEventListener('close', () => { cine.querySelector('.cine__frame').innerH
 
 /* Visor de fotos con teclado */
 const lb = document.getElementById('lightbox');
-let lbState = { list: [], i: 0, t: '', ia: false };
-function lbShow() { lb.querySelector('img').src = lbState.list[lbState.i]; lb.querySelector('figcaption').textContent = `${lbState.t}. Foto ${lbState.i + 1} de ${lbState.list.length}.${lbState.ia && lbState.i === 0 ? ' Imagen retocada con IA.' : ''}`; }
-function lightbox(list, i, t, ia) { lbState = { list, i, t, ia }; lbShow(); lb.showModal(); }
+let lbState = { list: [], i: 0, t: '', ia: false, deco: null };
+function lbShow() {
+  const fig = lb.querySelector('figure'), im = fig.querySelector(':scope > img'), u = lbState.list[lbState.i], d = lbState.deco ? lbState.deco(lbState.i) : '';
+  fig.querySelector('.cmp')?.remove();
+  im.src = u; im.style.display = d ? 'none' : '';
+  if (d) { im.insertAdjacentHTML('afterend', cmpHTML(u, d, lbState.t)); cmpBind(fig); icons(); cmpHint(fig.querySelector('.cmp')); }
+  lb.querySelector('figcaption').textContent = `${lbState.t}. Foto ${lbState.i + 1} de ${lbState.list.length}.${lbState.ia && lbState.i === 0 ? ' Imagen retocada con IA.' : ''}${d ? ' Mueve la línea para ver la decoración virtual con IA.' : ''}`;
+}
+function lightbox(list, i, t, ia, deco = null) { lbState = { list, i, t, ia, deco }; lbShow(); lb.showModal(); }
 lb.querySelector('.lb-prev').onclick = () => { lbState.i = (lbState.i - 1 + lbState.list.length) % lbState.list.length; lbShow(); };
 lb.querySelector('.lb-next').onclick = () => { lbState.i = (lbState.i + 1) % lbState.list.length; lbShow(); };
 lb.querySelector('.lb-close').onclick = () => lb.close();
@@ -998,7 +1046,7 @@ lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') lb.querySelecto
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 /* Deslizar con el dedo para pasar de foto */
 let lbX = null;
-lb.addEventListener('touchstart', e => { lbX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchstart', e => { lbX = e.target.closest('.cmp') ? null : e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (lbX === null) return; const dx = e.changedTouches[0].clientX - lbX; lbX = null; if (Math.abs(dx) > 45) lb.querySelector(dx < 0 ? '.lb-next' : '.lb-prev').click(); }, { passive: true });
 
 /* ---------- HERRAMIENTAS ---------- */
