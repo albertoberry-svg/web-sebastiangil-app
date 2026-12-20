@@ -7,7 +7,7 @@ Base fija de los archivos pesados (fotos y vídeos), servida por jsDelivr:
 
 ## 0. Lo que NO se toca (obligatorio)
 - El panel de control (`/AdminDashboard` y todas las páginas `Admin*`), sus tablas y sus permisos (salvo lo del apartado 4).
-- La redirección de la raíz `/` → `/biniorella.html`, y las direcciones `/biniorella` y `/biniorella.html`.
+- (Cambiado el 20-12-2026: la raíz `/` ya no redirige a la landing, ver `seo/INSTRUCCIONES-PORTADA.md`.) Las direcciones `/biniorella` y `/biniorella.html`.
 - Los visores ya publicados: `/biniorella-3d.html`, `/biniorella-plantas-b.html`, `/biniorella-plantas-c.html`.
 - Las URL de las fichas: `/PropertyDetail?id=…` (sobre todo `691c9faa7b505574ec226642`, Biniorella I, y `691cb724880d3d1f4a75732f`, Biniorella II). Si por algo tuvieran que cambiar, la antigua redirige a la nueva.
 - Los formularios: siguen creando registros en `Consulta` y en `SolicitudAlquiler`, con el aviso por correo de hoy.
@@ -33,7 +33,7 @@ El prototipo está en `prototipo/` (`index.html`, `styles.css`, `dia.css`, `app.
 | `#/legal`, `#/privacidad`, `#/cookies` | `/aviso-legal`, `/privacidad`, `/cookies` (y `/condiciones` con el mismo estilo) | textos de hoy |
 
 Puntos clave (detalle en `prototipo/LEEME.md` y en el código):
-- **Logo e «Inicio» llevan a `/Home`**, nunca a `/` (que manda a la landing).
+- **Logo e «Inicio» llevan a `/Home`**, (cambiado el 20-12-2026: ahora la portada es `/` y `/Home` redirige a ella; ver `seo/INSTRUCCIONES-PORTADA.md`).
 - **Tipo**: Geist (Google Fonts) en toda la web. Iconos Lucide (`lucide-react`).
 - **Dos versiones de color con interruptor sol/luna** en la cabecera (solo iconos; en el móvil, dentro del menú). Noche = `styles.css`; Día = `dia.css`. Por defecto según la hora del navegador del visitante: Día entre la salida y la puesta del sol (tabla `SOL` de `index.html`, horas de Madrid por mes), Noche el resto. Si el visitante lo cambia, se respeta durante la visita (sessionStorage). `?tema=dia` / `?tema=noche` lo fuerza.
 - **Animaciones**: GSAP + ScrollTrigger (paquete `gsap`), degradado vivo con `@paper-design/shaders-react`, transición de foto de la lista a la ficha (View Transitions API). Respeta «reducir movimiento».
@@ -87,4 +87,4 @@ Copia tal cual, sin modificar, los 24 HTML y `guias.css` de `guias/` en la raíz
 Aplica en Aviso legal, Privacidad y Cookies los cambios de `legal/cambios-legales.md`, en los 4 idiomas, y pon como fecha de actualización la de hoy. Fuera de esos cambios, los textos legales no se tocan.
 
 ## 7. Al terminar
-Publica y confírmame que funcionan: `/Home`, `/Venta`, `/Alquiler`, `/PropertyDetail?id=691cb724880d3d1f4a75732f`, `/PropertyDetail?id=691c9faa7b505574ec226642`, `/guias.html`, `/mercado-mallorca.html`, la raíz `/` (debe seguir llevando a `/biniorella.html`), los formularios y el panel. Dime también qué no hayas podido hacer.
+Publica y confírmame que funcionan: `/Home`, `/Venta`, `/Alquiler`, `/PropertyDetail?id=691cb724880d3d1f4a75732f`, `/PropertyDetail?id=691c9faa7b505574ec226642`, `/guias.html`, `/mercado-mallorca.html`, la raíz `/` (ahora muestra la web nueva, sin redirección), los formularios y el panel. Dime también qué no hayas podido hacer.
