@@ -345,7 +345,8 @@ const guiaURL = (slug, anc) => {
   const suf = { EN: '-en', FR: '-en', DE: '-de' }[l] || '';
   return GUIAS + slug + suf + '.html' + (anc ? ANCLAS[anc][suf] : '');
 };
-const fijaGuia = a => { a.href = guiaURL(a.dataset.guia, a.dataset.anc); };
+/* Alberto (20-12-2026): los enlaces a las guías se abren en pestaña nueva */
+const fijaGuia = a => { a.href = guiaURL(a.dataset.guia, a.dataset.anc); a.target = '_blank'; a.rel = 'noopener'; };
 ['pointerdown', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
   const a = e.target.closest && e.target.closest('a[data-guia]'); if (a) fijaGuia(a);
 }, true));
