@@ -1,0 +1,19 @@
+{
+ "_nota": "Descripción para buscadores (meta description, og:description y twitter:description) de cada ficha, por idioma. Solo estas dos fichas; el resto se genera con la regla de INSTRUCCIONES-SEO-FICHAS.md.",
+ "691c9faa7b505574ec226642": {
+  "nombre": "Biniorella I",
+  "hectareas_mas_de": 22,
+  "es": "Biniorella I, finca en venta en Camp de Mar (Andratx, Mallorca): casa de 800 m², 5 dormitorios, 7 baños, piscina infinita y más de 22 ha. Venta directa.",
+  "en": "Biniorella I, estate for sale in Camp de Mar (Andratx, Mallorca): 800 m² house, 5 bedrooms, 7 bathrooms, infinity pool and over 22 ha. Sold by the owner.",
+  "de": "Biniorella I, Finca zum Verkauf in Camp de Mar (Andratx, Mallorca): 800 m² Haus, 5 Schlafzimmer, 7 Bäder, Infinity-Pool, über 22 ha. Direkt vom Eigentümer.",
+  "fr": "Biniorella I, propriété à vendre à Camp de Mar (Andratx, Majorque) : maison de 800 m², 5 chambres, 7 salles de bain, piscine à débordement, plus de 22 ha."
+ },
+ "691cb724880d3d1f4a75732f": {
+  "nombre": "Biniorella II",
+  "hectareas_mas_de": 20,
+  "es": "Biniorella II, finca en venta en Camp de Mar (Andratx, Mallorca): casa de 800 m² con patio, 5 dormitorios, 7 baños, piscina infinita y más de 20 ha.",
+  "en": "Biniorella II, estate for sale in Camp de Mar (Andratx, Mallorca): 800 m² house with courtyard, 5 bedrooms, 7 bathrooms, infinity pool and over 20 ha.",
+  "de": "Biniorella II, Finca zum Verkauf in Camp de Mar (Andratx, Mallorca): 800 m² Haus mit Innenhof, 5 Schlafzimmer, 7 Bäder, Infinity-Pool, über 20 ha.",
+  "fr": "Biniorella II, propriété à vendre à Camp de Mar (Andratx, Majorque) : maison de 800 m² avec patio, 5 chambres, 7 salles de bain, piscine, plus de 20 ha."
+ }
+}

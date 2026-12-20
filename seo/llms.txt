@@ -6,8 +6,8 @@
 - [Finca Biniorella (landing, español)](https://sebastiangil.app/biniorella.html): las dos fincas de Camp de Mar, con fotos, visita virtual en 3D y formulario.
 - [Biniorella estate (English)](https://sebastiangil.app/biniorella-en.html)
 - [Anwesen Biniorella (Deutsch)](https://sebastiangil.app/biniorella-de.html)
-- [Ficha de Biniorella I (Finca B)](https://sebastiangil.app/PropertyDetail?id=691c9faa7b505574ec226642)
-- [Ficha de Biniorella II (Finca C)](https://sebastiangil.app/PropertyDetail?id=691cb724880d3d1f4a75732f)
+- [Ficha de Biniorella I (Finca B)](https://sebastiangil.app/PropertyDetail?id=691c9faa7b505574ec226642): casa de 800 m², 5 dormitorios, 7 baños, piscina infinita, garaje y más de 22 hectáreas. Certificado energético C. Precio a consultar.
+- [Ficha de Biniorella II (Finca C)](https://sebastiangil.app/PropertyDetail?id=691cb724880d3d1f4a75732f): casa de 800 m² con patio interior, 5 dormitorios, 7 baños, piscina infinita, garaje y más de 20 hectáreas. Certificado energético C. Precio a consultar.
 - [Parcelas en 3D](https://sebastiangil.app/biniorella-3d.html): las dos parcelas sobre el relieve real.
 
 ## Guías para comprar en Mallorca
@@ -31,5 +31,5 @@
 
 ## Notas
 - El estado de cada casa (disponible, reservada, alquilada o vendida) se ve en su ficha; las alquiladas y vendidas no se pueden visitar.
-- Algunas imágenes están retocadas con IA y llevan la etiqueta «Imagen retocada con IA».
+- Algunas imágenes están retocadas con IA y llevan la etiqueta «Imagen retocada con IA». En las fichas de Biniorella I y II, cada foto real tiene al lado una decoración virtual hecha con IA, rotulada «Decoración virtual con IA».
 - Los documentos de las fincas solo se descargan con cuenta registrada.
