@@ -1,3 +1,20 @@
+/* TECLADO EN EL MÓVIL: cuando sale el teclado, el navegador no encoge la página y tapa el chat. Esto mide el hueco
+   que deja el teclado (visualViewport) y lo publica en variables CSS (--as-kb, --as-vvh) y en la clase «as-kb-on»
+   para que asistente-teclado.css suba el chat por encima. Funciona también en pantallas táctiles y con movimiento reducido. */
+(function () {
+  if (window.__asKb || !window.visualViewport) return; window.__asKb = 1;
+  var vv = window.visualViewport, root = document.documentElement, raf = 0;
+  function sync() {
+    raf = 0;
+    var kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    root.style.setProperty('--as-kb', kb + 'px');
+    root.style.setProperty('--as-vvh', Math.round(vv.height) + 'px');
+    root.classList.toggle('as-kb-on', kb > 80);
+  }
+  function ask() { if (!raf) raf = requestAnimationFrame(sync); }
+  vv.addEventListener('resize', ask); vv.addEventListener('scroll', ask); window.addEventListener('orientationchange', ask);
+  sync();
+})();
 /* Sigue el ratón sobre el aviso de cookies y sobre el cuadro del asistente: brillo, inclinación suave (solo cookies) y origen del relleno de los botones.
    Solo escribe variables CSS (--mx, --my, --tx, --ty, --gl, --bx, --by). No toca los componentes ni el consentimiento.
    Se desactiva con «reducir movimiento» y en pantallas táctiles. */

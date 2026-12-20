@@ -1,0 +1,16 @@
+/* ASISTENTE · teclado del móvil (va DESPUÉS de asistente-glass.css y asistente-espera.css).
+   Con el teclado abierto, el chat sube por encima y se ajusta al alto que queda visible, de modo que se ve entero
+   (cabecera, mensajes y la línea para escribir). Necesita el script cookies-fx.js, que publica --as-kb y --as-vvh. */
+@media (max-width: 760px) {
+  html.as-kb-on #assistant {
+    bottom: calc(var(--as-kb, 0px) + .5rem);
+    max-height: calc(var(--as-vvh, 100dvh) - 1rem);
+    transition: bottom .18s ease-out, max-height .18s ease-out;
+  }
+  /* con el teclado abierto hay poco alto: cabecera más baja y sin la descripción */
+  html.as-kb-on #assistant .assistant__head { padding-block: .55rem; }
+  html.as-kb-on #assistant .assistant__head > div > span { display: none; }
+  html.as-kb-on #assistant .assistant__log { min-height: 0; }
+  /* el botón «Pregunta» y el WhatsApp flotantes no tienen que asomar por encima del teclado */
+  html.as-kb-on .dock { display: none; }
+}
