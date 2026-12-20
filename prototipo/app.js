@@ -846,7 +846,7 @@ function detail(id) {
           <p class="plano__note">Las parcelas en 3D sobre el relieve real. Pulsa en el modelo o <a href="visor/biniorella-3d.html?p=${v3.p}" target="_blank" rel="noopener">ábrelo en una pestaña nueva</a> para girarlo y medir.</p>` : ''}
           ${p.plano_situacion_url ? `<img src="${esc(p.plano_situacion_url)}" alt="Plano de situación" loading="lazy">` : ''}</div>` : ''}
         <h2 class="sub-h">Ubicación</h2><div class="map map--s" id="dmap"></div>
-        ${p.tiene_advertencia && p.texto_advertencia ? `<p class="warn">${esc(p.texto_advertencia)}</p>` : ''}
+        ${p.tiene_advertencia && p.texto_advertencia ? `<div class="warn" role="note"><p class="warn__t"><i data-lucide="shield-alert" aria-hidden="true"></i>Prohibido publicitar este inmueble sin autorización</p><p class="warn__x">${esc(p.texto_advertencia)}</p></div>` : ''}
       </article>
       <aside class="aside" aria-label="Contacto sobre esta propiedad">
         <p class="aside__price">${libre(p) ? precio(p) : estado(p)}</p>

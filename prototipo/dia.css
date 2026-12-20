@@ -73,7 +73,8 @@ html.tema-dia .lg-type--tecnica { color: #2F8A57 !important; }
 html.tema-dia .lg-type--preferencias { color: #1F6FA8 !important; }
 html.tema-dia .lg-type--analitica { color: #7A4FC9 !important; }
 html.tema-dia .lg-type--publicitaria, html.tema-dia .lg-type--terceros { color: #9A6416 !important; }
-html.tema-dia .warn { background: rgba(199, 137, 47, .1); }
+html.tema-dia .warn { background: rgba(199, 137, 47, .12); border-color: rgba(199, 137, 47, .5); border-left-color: #C7892F; color: inherit; }
+html.tema-dia .warn__t { color: #8A5A14; }
 html.tema-dia .understood { background: linear-gradient(90deg, rgba(4, 37, 63, .06), rgba(168, 134, 74, .1)); }
 html.tema-dia .dossier { background: linear-gradient(135deg, #FFFDF9, #EFE6D6); border-color: var(--linea); }
 html.tema-dia .notify, html.tema-dia .facts div, html.tema-dia .figs div, html.tema-dia .mkt li, html.tema-dia .tools li, html.tema-dia .steps li { background: var(--noche-2); }
