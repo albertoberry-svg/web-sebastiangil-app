@@ -1087,6 +1087,7 @@ document.addEventListener('DOMContentLoaded', () => setLang('de'));
       finca: String(datos.get('finca') || '').trim(),
       idioma: currentLang,
       asunto: 'Consulta landing · ' + document.title,
+      formulario: 'landing',
       website: String(datos.get('website') || ''),
       form_loaded_at: formLoadedAt,
       form_sent_at: Date.now()
