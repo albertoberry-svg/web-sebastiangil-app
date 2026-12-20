@@ -21,7 +21,7 @@
 - [Preguntas frecuentes de las fincas Biniorella](https://sebastiangil.app/biniorella-preguntas.html)
 
 ## La web
-- [Inicio](https://sebastiangil.app/Home): las fincas en venta y lo que ya hemos construido.
+- [Inicio](https://sebastiangil.app/): las fincas en venta y lo que ya hemos construido.
 - [En venta](https://sebastiangil.app/Venta)
 - [En alquiler](https://sebastiangil.app/Alquiler): casas y pisos en Madrid y Segovia. Si no hay ninguna libre, se puede pedir aviso.
 - [Nosotros](https://sebastiangil.app/Mision): quiénes somos y cómo trabajamos.
