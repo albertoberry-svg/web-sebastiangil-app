@@ -485,7 +485,7 @@ function home() {
 /* ---------- SOCIEDADES DEL GRUPO: foco que sigue al ratón y logo que se levanta ---------- */
 const ACT_COLOR = d => /lujo/i.test(d) ? 'oro' : /venta/i.test(d) ? 'oro' : /comercial/i.test(d) ? 'malva' : /industrial/i.test(d) ? 'cobre' : /promo/i.test(d) ? 'verde' : /arquitec/i.test(d) ? 'verde' : 'cielo';
 function groupList(marcas) {
-  return `<ul class="group__list" data-group>${marcas.map(m => `<li tabindex="0"><span class="group__logo"><img src="${esc(m.logo)}" alt="" loading="lazy"></span><strong>${esc(m.nombre.replace(/\s+/g, ' '))}</strong><span class="group__act group__act--${ACT_COLOR(m.descripcion)}">${esc(m.descripcion)}</span></li>`).join('')}</ul>`;
+  return `<ul class="group__list" data-group>${marcas.map(m => `<li tabindex="0"><span class="group__logo"><img src="${esc(m.logo)}" alt="" loading="lazy"></span><strong>${/ARQUITECTOS/.test(m.nombre) ? `<a class="group__link" href="${ARQ}" target="_blank" rel="noopener noreferrer" aria-label="${esc(m.nombre.replace(/\s+/g, ' '))} (se abre en una pestaña nueva)">${esc(m.nombre.replace(/\s+/g, ' '))}</a>` : esc(m.nombre.replace(/\s+/g, ' '))}</strong><span class="group__act group__act--${ACT_COLOR(m.descripcion)}">${esc(m.descripcion)}</span></li>`).join('')}</ul>`;
 }
 function groupFx() {
   document.querySelectorAll('[data-group]').forEach(ul => {
