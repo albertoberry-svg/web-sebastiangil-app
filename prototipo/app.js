@@ -724,10 +724,16 @@ function studioFx() {
   const load = i => i < 4 && alive && fetch(`estudio/v${i + 1}_${sd ? '854' : '1600'}.mp4`).then(r => r.blob()).then(b => {
     if (!alive) return; const u = URL.createObjectURL(b); urls.push(u); vids[i].src = u; vids[i].load(); load(i + 1);
   }).catch(() => {});
-  ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: 'bottom top', onToggle: st => { active = st.isActive; if (active && !started) { started = true; load(0); } } });
-  ScrollTrigger.create({ trigger: sec, start: 'top top', end: 'bottom bottom', onUpdate: st => { target = st.progress * STUDIO_TOT; } });
+  // posición real de la sección en cada fotograma (la sección es sticky): no depende de posiciones guardadas que se quedan viejas al cambiar la altura de la página
+  const measure = () => {
+    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+    active = r.top < innerHeight && r.bottom > 0;
+    if (active && !started) { started = true; load(0); }
+    target = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) * STUDIO_TOT : 0;
+  };
   const tick = () => {
     raf = requestAnimationFrame(tick);
+    measure();
     if (!active) return;
     cur += (target - cur) * .14;
     const i = Math.min(3, Math.floor(cur / STUDIO_DUR)), t = Math.min(STUDIO_DUR - .05, Math.max(0, cur - i * STUDIO_DUR));
